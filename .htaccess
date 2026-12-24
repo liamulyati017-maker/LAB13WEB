@@ -1,0 +1,17 @@
+Options -Indexes
+
+<FilesMatch "\.(sql|md)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /Lab13Web/
+
+    # Folder internal tidak boleh dibuka langsung dari browser
+    RewriteRule ^(class|helpers|module|template)(/|$) - [F,L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php/$1 [L,QSA]
+</IfModule>

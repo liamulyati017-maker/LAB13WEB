@@ -1,0 +1,113 @@
+:root {
+    --utama: #BC1958;
+    --marun: #7B0332;
+    --gelap: #3E0012;
+    --pink: #D95880;
+    --pink-muda: #ED93AE;
+    --krem: #F5D4D1;
+    --teks: #3E0012;
+    --abu: #7B0332;
+    --garis: #F5D4D1;
+    --latar: #FBEDEB;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+    line-height: 1.6; color: var(--teks); background: var(--latar);
+}
+
+/* Header dan menu */
+header {
+    background: linear-gradient(135deg, var(--gelap), var(--marun), var(--utama));
+    color: #fff; text-align: center; padding: 28px 16px;
+}
+header h1 { margin: 0; font-size: 1.5rem; }
+nav {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+    padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--garis);
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+nav a {
+    padding: 7px 14px; border-radius: 8px; text-decoration: none;
+    color: var(--teks); font-weight: 600; font-size: .92rem;
+}
+nav a:hover { background: var(--krem); color: var(--marun); }
+
+/* Kartu konten */
+main {
+    width: calc(100% - 32px); max-width: 900px; margin: 28px auto;
+    padding: 28px 32px; background: #fff; border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.07); overflow-x: auto;
+}
+main h2 {
+    margin: 0 0 20px; padding-bottom: 10px; color: var(--marun);
+    border-bottom: 3px solid var(--krem);
+}
+main a { color: var(--utama); }
+
+/* Halaman dengan form (login, registrasi, tambah, ubah) */
+main:has(> form) { max-width: 460px; }
+
+/* Form */
+label { display: block; margin: 14px 0 6px; font-weight: 600; font-size: .92rem; }
+input, textarea {
+    width: 100%; padding: 10px 12px; font: inherit;
+    border: 1px solid var(--pink-muda); border-radius: 8px;
+}
+input:focus, textarea:focus {
+    outline: none; border-color: var(--utama);
+    box-shadow: 0 0 0 3px rgba(188,25,88,.2);
+}
+textarea { resize: vertical; }
+button {
+    display: block; width: 100%; margin-top: 20px; padding: 11px 18px;
+    font: inherit; font-weight: 600; color: #fff; background: var(--utama);
+    border: 0; border-radius: 8px; cursor: pointer;
+}
+button:hover { background: var(--marun); }
+.pesan {
+    padding: 10px 14px; background: var(--krem);
+    border-left: 4px solid var(--pink); border-radius: 6px;
+}
+
+/* Tabel */
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--garis); }
+th { background: var(--krem); color: var(--marun); }
+tr:hover td { background: #FDF5F4; }
+
+/* Tombol aksi di tabel */
+td:has(form.inline) { white-space: nowrap; }
+form.inline { display: inline; }
+form.inline button {
+    display: inline; width: auto; margin: 0 0 0 8px; padding: 4px 12px;
+    font-size: .85rem; background: var(--marun);
+}
+form.inline button:hover { background: var(--gelap); }
+
+footer { margin-top: auto; padding: 16px; text-align: center; font-size: .85rem; color: var(--abu); }
+footer p { margin: 0; }
+
+@media (max-width: 600px) {
+    header h1 { font-size: 1.2rem; }
+    main { padding: 20px 16px; }
+}
+
+
+/* Halaman demo API (Praktikum 12) */
+button[hidden] { display: none; }
+button.secondary { background: var(--pink); }
+button:disabled { opacity: .6; cursor: wait; }
+#daftar-artikel article { border: 1px solid var(--garis); border-radius: 10px; padding: 14px 18px; margin-bottom: 12px; overflow-wrap: anywhere; }
+#daftar-artikel h4 { margin: 0 0 6px; color: var(--marun); }
+#daftar-artikel p { margin: 0; white-space: pre-wrap; }
+#daftar-artikel button { display: inline-block; width: auto; margin: 10px 8px 0 0; padding: 4px 14px; font-size: .85rem; }
+
+/* Pagination dan pencarian (Praktikum 13) */
+#pagination { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; }
+#pagination button { display: inline-block; width: auto; margin: 0; padding: 7px 16px; }
+#pagination button:disabled { opacity: .45; cursor: not-allowed; }
+#status { color: var(--abu); font-size: .9rem; }
+#article-list td div { display: flex; gap: 10px; align-items: center; }
+#article-list form.inline button { margin: 0; }
